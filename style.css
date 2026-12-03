@@ -1,6 +1,3 @@
-/* ===== Final Project: Honkai Star Rail ===== */
-
-/* ---------- Nền tảng ---------- */
 * { box-sizing: border-box; }
 
 body {
@@ -17,10 +14,8 @@ body {
 a { color: #9fd3ff; }
 a:hover, a:focus { color: #ffd166; }
 
-/* ---------- Skip to Main Content (bước 3) ----------
-   Dùng position để giấu ngoài màn hình, :focus để hiện ra */
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: -60px;
   left: 10px;
   background-color: #ffd166;
