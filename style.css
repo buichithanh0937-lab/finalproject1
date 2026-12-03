@@ -31,7 +31,6 @@ a:hover, a:focus { color: #ffd166; }
   top: 0;
 }
 
-/* ---------- Header + Navigation (bước 4 và 7) ---------- */
 header {
   background: linear-gradient(135deg, #1b1f4a, #2d1b4e);
   border-bottom: 4px solid #ffd166;
@@ -48,7 +47,7 @@ header h1 {
 }
 
 nav ul {
-  display: flex;                 /* flex cho thanh điều hướng */
+  display: flex;                 
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
@@ -82,7 +81,6 @@ nav a.active {
   font-weight: bold;
 }
 
-/* ---------- Nội dung ---------- */
 main section {
   background-color: #171a3a;
   border-radius: 16px;
@@ -103,7 +101,6 @@ figcaption {
   padding-top: 8px;
 }
 
-/* ---------- Ảnh dùng box model (bước 5) ---------- */
 img {
   display: block;
   width: 100%;
@@ -113,8 +110,6 @@ img {
   padding: 6px;
   background-color: #0f1126;
 }
-
-/* ---------- Hover (bước 8) ---------- */
 figure img {
   transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
@@ -125,7 +120,7 @@ figure:hover img {
   box-shadow: 0 0 25px rgba(255, 209, 102, 0.8);
 }
 
-/* ---------- Grid (bước 6) ---------- */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -133,7 +128,6 @@ figure:hover img {
   align-items: start;
 }
 
-/* ---------- Flex (bước 7) ---------- */
 .flex {
   display: flex;
   flex-wrap: wrap;
@@ -146,8 +140,6 @@ figure:hover img {
   min-width: 200px;
 }
 
-/* ---------- nth-child (bước 9) ----------
-   Ảnh lẻ bo góc nhẹ, ảnh chẵn bo tròn hẳn */
 .flex figure:nth-child(odd) img {
   border-radius: 12px;
 }
@@ -160,7 +152,6 @@ figure:hover img {
   border-radius: 10% 50% 10% 50%;
 }
 
-/* ---------- Trang chủ ---------- */
 .intro-box {
   display: flex;
   flex-wrap: wrap;
@@ -179,8 +170,6 @@ figure:hover img {
 }
 
 .ref-list li { margin: 10px 0; }
-
-/* ---------- Footer ---------- */
 footer {
   background-color: #1b1f4a;
   border-top: 4px solid #ffd166;
