@@ -36,31 +36,52 @@
   }
 
   /* ---------- 2. Image viewer (characters.html, equipment.html) ----------
-     Bấm vào ảnh để xem phóng to trong hộp thoại. Esc hoặc nút Đóng để thoát. */
+     Bấm vào ảnh để xem phóng to trong hộp thoại. Esc hoặc nút Đóng để thoát.
+     Hộp thoại chỉ được tạo ở lần bấm đầu tiên, nên trang không chứa ảnh rỗng
+     khi chưa dùng (tránh lỗi thiếu alt trong WAVE). */
   var zoomButtons = document.querySelectorAll(".zoom-btn");
   if (zoomButtons.length > 0 && typeof HTMLDialogElement === "function") {
-    var dialog = document.createElement("dialog");
-    dialog.className = "viewer";
-    dialog.setAttribute("aria-labelledby", "viewer-caption");
-
-    var closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "viewer-close";
-    closeBtn.textContent = "Đóng";
-
-    var bigImg = document.createElement("img");
-    var caption = document.createElement("p");
-    caption.id = "viewer-caption";
-
-    dialog.appendChild(closeBtn);
-    dialog.appendChild(bigImg);
-    dialog.appendChild(caption);
-    document.body.appendChild(dialog);
-
+    var dialog = null;
+    var bigImg = null;
+    var caption = null;
     var opener = null;
+
+    var buildDialog = function () {
+      dialog = document.createElement("dialog");
+      dialog.className = "viewer";
+      dialog.setAttribute("aria-labelledby", "viewer-caption");
+
+      var closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "viewer-close";
+      closeBtn.textContent = "Đóng";
+
+      bigImg = document.createElement("img");
+      bigImg.alt = "";
+      caption = document.createElement("p");
+      caption.id = "viewer-caption";
+
+      dialog.appendChild(closeBtn);
+      dialog.appendChild(bigImg);
+      dialog.appendChild(caption);
+      document.body.appendChild(dialog);
+
+      closeBtn.addEventListener("click", function () { dialog.close(); });
+
+      /* Bấm ra ngoài vùng ảnh cũng đóng */
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) { dialog.close(); }
+      });
+
+      /* Trả focus về ảnh vừa bấm để người dùng bàn phím không bị lạc */
+      dialog.addEventListener("close", function () {
+        if (opener) { opener.focus(); }
+      });
+    };
 
     for (var z = 0; z < zoomButtons.length; z++) {
       zoomButtons[z].addEventListener("click", function (e) {
+        if (!dialog) { buildDialog(); }
         opener = e.currentTarget;
         var img = opener.querySelector("img");
         var fig = opener.closest("figure");
@@ -68,20 +89,8 @@
         bigImg.alt = img.alt;
         caption.textContent = fig.querySelector("figcaption").textContent;
         dialog.showModal();
-        closeBtn.focus();
+        dialog.querySelector(".viewer-close").focus();
       });
     }
-
-    closeBtn.addEventListener("click", function () { dialog.close(); });
-
-    /* Bấm ra ngoài vùng ảnh cũng đóng */
-    dialog.addEventListener("click", function (e) {
-      if (e.target === dialog) { dialog.close(); }
-    });
-
-    /* Trả focus về ảnh vừa bấm để người dùng bàn phím không bị lạc */
-    dialog.addEventListener("close", function () {
-      if (opener) { opener.focus(); }
-    });
   }
 })();
