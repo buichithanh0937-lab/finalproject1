@@ -29,6 +29,7 @@ a:hover, a:focus { color: #ffd166; }
 
 .skip-link:focus {
   top: 0;
+  color: #000000;
 }
 
 header {
